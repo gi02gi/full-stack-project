@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AURA Admin</title>
+  <style>
+    :root {
+      --ink: #17211e;
+      --muted: #65736d;
+      --paper: #f6f0e7;
+      --panel: #fffaf1;
+      --line: rgba(23, 33, 30, .14);
+      --green: #2f725d;
+      --teal: #255c66;
+      --clay: #c96f54;
+      --gold: #e3b85f;
+      font-family: "Segoe UI", "Noto Sans Georgian", Arial, sans-serif;
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      min-height: 40px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: var(--green);
+      color: #fff;
+      padding: 9px 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    input,
+    select {
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 10px;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 42px;
+    }
+
+    header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 34px;
+      line-height: 1.05;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .toolbar input {
+      width: min(260px, 100%);
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi,
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 16px 40px rgba(23, 33, 30, .08);
+    }
+
+    .kpi {
+      padding: 16px;
+    }
+
+    .kpi span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .kpi strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .panel {
+      overflow: hidden;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-head h2 {
+      font-size: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .status {
+      display: inline-flex;
+      min-height: 26px;
+      align-items: center;
+      border-radius: 5px;
+      padding: 4px 8px;
+      background: #dcece5;
+      color: #1e5445;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .status.cancelled,
+    .status.closed {
+      background: #ece8df;
+      color: #74695f;
+    }
+
+    .status.scheduled,
+    .status.new {
+      background: #ffe4d9;
+      color: #994d38;
+    }
+
+    .empty {
+      padding: 20px;
+      color: var(--muted);
+      background: #fff;
+    }
+
+    .notice {
+      min-height: 24px;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .notice.error {
+      color: #a54432;
+    }
+
+    @media (max-width: 900px) {
+      header,
+      .grid {
+        grid-template-columns: 1fr;
+        display: grid;
+      }
+
+      .toolbar {
+        justify-content: stretch;
+      }
+
+      .toolbar input,
+      .toolbar button {
+        width: 100%;
+      }
+
+      .kpis {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .kpis {
+        grid-template-columns: 1fr;
+      }
+
+      table,
+      thead,
+      tbody,
+      tr,
+      th,
+      td {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      td {
+        border-bottom: 0;
+        padding: 8px 12px;
+      }
+
+      tr {
+        border-bottom: 1px solid var(--line);
+        padding: 8px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="muted">AURA Vake Residence</p>
+        <h1>გაყიდვების პანელი</h1>
+      </div>
+      <div class="toolbar">
+        <input id="token" type="password" placeholder="Admin token" aria-label="ადმინისტრატორის ტოკენი" autocomplete="current-password">
+        <button id="saveToken" type="button">შენახვა</button>
+        <button id="refresh" class="secondary" type="button">განახლება</button>
+        <a href="/" class="muted">საიტი</a>
+      </div>
+    </header>
+
+    <p class="notice" id="notice" role="status"></p>
+
+    <section class="kpis" aria-label="მაჩვენებლები">
+      <div class="kpi"><span>ბინები</span><strong id="kpiUnits">0</strong></div>
+      <div class="kpi"><span>აქტიური ლიდები</span><strong id="kpiLeads">0</strong></div>
+      <div class="kpi"><span>დაჯავშნები</span><strong id="kpiBookings">0</strong></div>
+      <div class="kpi"><span>საშ. ფასი</span><strong id="kpiPrice">0 ₾</strong></div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>ლიდები</h2>
+          <span class="muted" id="leadCount">0</span>
+        </div>
+        <div id="leads"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>დაჯავშნები</h2>
+          <span class="muted" id="bookingCount">0</span>
+        </div>
+        <div id="bookings"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const $ = (selector, scope = document) => scope.querySelector(selector);
+    const GEL = new Intl.NumberFormat("ka-GE", { maximumFractionDigits: 0 });
+    const leadStatuses = ["new", "contacted", "qualified", "closed"];
+    const bookingStatuses = ["scheduled", "confirmed", "completed", "cancelled"];
+    const statusLabels = {
+      new: "ახალი",
+      contacted: "დაკავშირებული",
+      qualified: "კვალიფიციური",
+      closed: "დახურული",
+      scheduled: "დაგეგმილი",
+      confirmed: "დადასტურებული",
+      completed: "შესრულებული",
+      cancelled: "გაუქმებული"
+    };
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function money(value) {
+      return `${GEL.format(Math.round(value || 0))} ₾`;
+    }
+
+    function formatDateTime(value) {
+      const date = new Date(value);
+      return Number.isNaN(date.getTime())
+        ? value
+        : date.toLocaleString("ka-GE", { dateStyle: "medium", timeStyle: "short" });
+    }
+
+    function notice(message, type = "") {
+      $("#notice").textContent = message;
+      $("#notice").className = `notice ${type}`.trim();
+    }
+
+    async function api(path, options = {}) {
+      const response = await fetch(path, {
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${$("#token").value}`,
+          ...(options.headers || {})
+        },
+        ...options
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok || payload.ok === false) {
+        throw new Error(payload.message || "მოთხოვნა ვერ შესრულდა");
+      }
+      return payload;
+    }
+
+    function statusSelect(item, statuses, type) {
+      return `
+        <select data-type="${type}" data-id="${escapeHtml(item.id)}" aria-label="სტატუსი">
+          ${statuses.map((status) => `<option value="${escapeHtml(status)}" ${item.status === status ? "selected" : ""}>${escapeHtml(statusLabels[status] || status)}</option>`).join("")}
+        </select>
+      `;
+    }
+
+    function renderLeads(items) {
+      $("#leadCount").textContent = items.length;
+      if (!items.length) {
+        $("#leads").innerHTML = `<div class="empty">ლიდები ჯერ არ არის.</div>`;
+        return;
+      }
+
+      $("#leads").innerHTML = `
+        <table>
+          <thead><tr><th>კონტაქტი</th><th>ინტერესი</th><th>სტატუსი</th></tr></thead>
+          <tbody>
+            ${items.map((lead) => `
+              <tr>
+                <td><strong>${escapeHtml(lead.name)}</strong><br>${escapeHtml(lead.phone)}<br><span class="muted">${escapeHtml(formatDateTime(lead.createdAt))}</span></td>
+                <td>${escapeHtml(lead.topic)}<br><span class="muted">${escapeHtml(lead.message)}</span></td>
+                <td><span class="status ${escapeHtml(lead.status)}">${escapeHtml(statusLabels[lead.status] || lead.status)}</span><br>${statusSelect(lead, leadStatuses, "lead")}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderBookings(items) {
+      $("#bookingCount").textContent = items.length;
+      if (!items.length) {
+        $("#bookings").innerHTML = `<div class="empty">დაჯავშნები ჯერ არ არის.</div>`;
+        return;
+      }
+
+      $("#bookings").innerHTML = `
+        <table>
+          <thead><tr><th>ვიზიტი</th><th>კონტაქტი</th><th>სტატუსი</th></tr></thead>
+          <tbody>
+            ${items.map((booking) => `
+              <tr>
+                <td><strong>${escapeHtml(booking.date)} · ${escapeHtml(booking.slot)}</strong><br>${escapeHtml(booking.unit || "ოფისი")}<br><span class="muted">${escapeHtml(booking.comment)}</span></td>
+                <td>${escapeHtml(booking.name)}<br>${escapeHtml(booking.phone)}<br><span class="muted">${escapeHtml(formatDateTime(booking.createdAt))}</span></td>
+                <td><span class="status ${escapeHtml(booking.status)}">${escapeHtml(statusLabels[booking.status] || booking.status)}</span><br>${statusSelect(booking, bookingStatuses, "booking")}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    async function load() {
+      notice("იტვირთება...");
+      const [summary, leads, bookings] = await Promise.all([
+        api("/api/admin/summary"),
+        api("/api/admin/leads"),
+        api("/api/admin/bookings")
+      ]);
+
+      $("#kpiUnits").textContent = summary.stats.units.total;
+      $("#kpiLeads").textContent = summary.stats.leads.active;
+      $("#kpiBookings").textContent = summary.stats.bookings.active;
+      $("#kpiPrice").textContent = money(summary.stats.units.averagePrice);
+      renderLeads(leads.items);
+      renderBookings(bookings.items);
+      notice(`განახლდა: ${new Date().toLocaleTimeString("ka-GE")}`);
+    }
+
+    async function updateStatus(type, id, status) {
+      const path = type === "lead" ? `/api/admin/leads/${id}` : `/api/admin/bookings/${id}`;
+      await api(path, {
+        method: "PATCH",
+        body: JSON.stringify({ status })
+      });
+      await load();
+    }
+
+    $("#saveToken").addEventListener("click", () => {
+      sessionStorage.setItem("auraAdminToken", $("#token").value);
+      load().catch((error) => notice(error.message, "error"));
+    });
+
+    $("#token").value = sessionStorage.getItem("auraAdminToken") || "";
+
+    $("#refresh").addEventListener("click", () => {
+      load().catch((error) => notice(error.message, "error"));
+    });
+
+    document.addEventListener("change", (event) => {
+      const select = event.target.closest("select[data-type]");
+      if (!select) return;
+      updateStatus(select.dataset.type, select.dataset.id, select.value)
+        .catch((error) => notice(error.message, "error"));
+    });
+
+    load().catch((error) => notice(error.message, "error"));
+  </script>
+</body>
+</html>

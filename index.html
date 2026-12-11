@@ -1,0 +1,1528 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AURA Vake Residence - პრემიუმ საცხოვრებელი კომპლექსის სრულად ფუნქციური ვებგვერდი ბინების ფილტრით, შედარებით, კალკულატორით და ვიზიტის დაჯავშნით.">
+  <meta name="theme-color" content="#15201d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AURA Vake Residence">
+  <meta property="og:description" content="იპოვეთ თქვენთვის შესაფერისი ბინა ვაკეში. დაათვალიერეთ ბინები, შეადარეთ ფასები და დაგეგმეთ ვიზიტი.">
+  <title>AURA Vake Residence</title>
+  <style>
+    :root {
+      --ink: #15201d;
+      --muted: #5d6b65;
+      --paper: #f6f0e7;
+      --paper-2: #fffaf1;
+      --line: rgba(21, 32, 29, .14);
+      --green: #2f725d;
+      --teal: #255c66;
+      --clay: #c96f54;
+      --gold: #e3b85f;
+      --mint: #dcece5;
+      --white: #ffffff;
+      --shadow: 0 24px 70px rgba(21, 32, 29, .16);
+      --radius: 8px;
+      --header-h: 74px;
+      font-family: "Segoe UI", "Noto Sans Georgian", Arial, sans-serif;
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    body.menu-open,
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 18px;
+      top: 12px;
+      z-index: 100;
+      transform: translateY(-150%);
+      background: var(--ink);
+      color: var(--white);
+      padding: 10px 14px;
+      border-radius: 6px;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      height: var(--header-h);
+      border-bottom: 1px solid rgba(255, 255, 255, .18);
+      background: rgba(13, 27, 24, .54);
+      color: var(--white);
+      backdrop-filter: blur(18px);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 190px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .5);
+      border-radius: 7px;
+      background: linear-gradient(135deg, rgba(227, 184, 95, .88), rgba(201, 111, 84, .82));
+      color: var(--ink);
+      font-weight: 900;
+    }
+
+    .brand small {
+      display: block;
+      color: rgba(255, 255, 255, .72);
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: -4px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav a {
+      color: rgba(255, 255, 255, .82);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      background: rgba(255, 255, 255, .1);
+      color: var(--white);
+      outline: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, .3);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, .08);
+      color: var(--white);
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 19px;
+      height: 2px;
+      margin: 4px auto;
+      background: currentColor;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+
+    .menu-open .menu-toggle span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .menu-open .menu-toggle span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-open .menu-toggle span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 11px 16px;
+      background: var(--ink);
+      color: var(--white);
+      font-weight: 800;
+      line-height: 1.1;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(21, 32, 29, .2);
+      outline: none;
+    }
+
+    .btn.primary {
+      background: var(--gold);
+      color: #1b1b13;
+    }
+
+    .btn.green {
+      background: var(--green);
+    }
+
+    .btn.ghost {
+      background: rgba(255, 255, 255, .08);
+      border-color: rgba(255, 255, 255, .32);
+      color: var(--white);
+    }
+
+    .btn.light {
+      background: var(--white);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn.tiny {
+      min-height: 34px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .hero {
+      min-height: 86svh;
+      position: relative;
+      display: grid;
+      align-items: end;
+      isolation: isolate;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(9, 20, 18, .82) 0%, rgba(9, 20, 18, .56) 38%, rgba(9, 20, 18, .1) 72%),
+        url("assets/aura-hero.png") center / cover no-repeat;
+      padding: calc(var(--header-h) + 64px) 0 54px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 160px;
+      background: linear-gradient(180deg, rgba(246, 240, 231, 0), var(--paper));
+      z-index: -1;
+    }
+
+    .hero-content {
+      width: min(720px, 100%);
+      padding-bottom: 28px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255, 255, 255, .78);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 36px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      margin-top: 18px;
+      font-size: 86px;
+      line-height: .98;
+      letter-spacing: 0;
+      max-width: 11ch;
+    }
+
+    .hero-copy {
+      margin-top: 22px;
+      width: min(620px, 100%);
+      color: rgba(255, 255, 255, .84);
+      font-size: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      width: min(720px, 100%);
+      margin-top: 34px;
+      border: 1px solid rgba(255, 255, 255, .22);
+      background: rgba(255, 255, 255, .12);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-kpis div {
+      padding: 15px;
+      min-height: 78px;
+      display: grid;
+      align-content: center;
+      background: rgba(14, 31, 27, .38);
+    }
+
+    .hero-kpis strong {
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .hero-kpis span {
+      color: rgba(255, 255, 255, .72);
+      font-size: 13px;
+    }
+
+    main {
+      overflow: clip;
+    }
+
+    section {
+      padding: 78px 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 420px);
+      align-items: end;
+      gap: 28px;
+      margin-bottom: 30px;
+    }
+
+    .section-kicker {
+      color: var(--clay);
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 54px;
+      line-height: 1.06;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .finder {
+      padding-top: 56px;
+    }
+
+    .tool-panel,
+    .contact-panel,
+    .calculator,
+    .compare-panel,
+    .modal-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 250, 241, .92);
+      box-shadow: var(--shadow);
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1.1fr auto;
+      gap: 12px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    label {
+      color: #34423d;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    select,
+    input,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid rgba(21, 32, 29, .18);
+      border-radius: 6px;
+      background: var(--white);
+      color: var(--ink);
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    select:focus,
+    input:focus,
+    textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px rgba(47, 114, 93, .14);
+    }
+
+    input[type="range"] {
+      padding: 0;
+      accent-color: var(--green);
+      box-shadow: none;
+      border: 0;
+      background: transparent;
+    }
+
+    .range-row {
+      display: grid;
+      gap: 2px;
+    }
+
+    .range-row output {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .units-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .units-toolbar strong {
+      font-size: 22px;
+    }
+
+    .sort-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .sort-row select {
+      min-height: 38px;
+      width: auto;
+    }
+
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .unit-card {
+      min-height: 326px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--white);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .unit-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(47, 114, 93, .34);
+      box-shadow: 0 22px 38px rgba(21, 32, 29, .12);
+    }
+
+    .unit-plan {
+      min-height: 124px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 8px;
+      padding: 14px;
+      background:
+        linear-gradient(135deg, rgba(220, 236, 229, .8), rgba(255, 250, 241, .86)),
+        repeating-linear-gradient(90deg, rgba(21, 32, 29, .08) 0 1px, transparent 1px 32px);
+    }
+
+    .plan-room {
+      border: 2px solid rgba(37, 92, 102, .46);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, .62);
+    }
+
+    .plan-room:nth-child(2),
+    .plan-room:nth-child(4) {
+      background: rgba(227, 184, 95, .24);
+    }
+
+    .unit-body {
+      padding: 18px;
+    }
+
+    .unit-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 900;
+      background: var(--mint);
+      color: #1e5445;
+    }
+
+    .badge.limited {
+      background: #ffe4d9;
+      color: #994d38;
+    }
+
+    .badge.sold {
+      background: #ece8df;
+      color: #74695f;
+    }
+
+    .unit-card h3 {
+      font-size: 24px;
+      line-height: 1.15;
+    }
+
+    .unit-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .unit-specs span {
+      min-height: 54px;
+      display: grid;
+      align-content: center;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .unit-specs strong {
+      display: block;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .price {
+      color: var(--teal);
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .unit-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 0 18px 18px;
+    }
+
+    .empty {
+      display: none;
+      border: 1px dashed rgba(21, 32, 29, .25);
+      border-radius: var(--radius);
+      padding: 28px;
+      background: rgba(255, 255, 255, .64);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty.active {
+      display: block;
+    }
+
+    .insight-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1px;
+      margin-top: 22px;
+      border: 1px solid var(--line);
+      background: var(--line);
+    }
+
+    .insight-band div {
+      min-height: 120px;
+      padding: 22px;
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .insight-band b {
+      color: var(--gold);
+      font-size: 28px;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .insight-band span {
+      color: rgba(255, 255, 255, .72);
+      font-size: 14px;
+    }
+
+    .experience {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .experience .lead,
+    .experience .section-kicker {
+      color: rgba(255, 255, 255, .72);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1.28fr) minmax(280px, .72fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .gallery-media {
+      min-height: 520px;
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: #263b36;
+    }
+
+    .gallery-media img {
+      width: 100%;
+      height: 100%;
+      min-height: 520px;
+      object-fit: cover;
+    }
+
+    .gallery-panel {
+      display: grid;
+      align-content: space-between;
+      gap: 20px;
+      padding: 26px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .tabs {
+      display: grid;
+      gap: 10px;
+    }
+
+    .tab {
+      width: 100%;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 6px;
+      background: transparent;
+      color: rgba(255, 255, 255, .76);
+      padding: 14px;
+      text-align: left;
+    }
+
+    .tab.active {
+      background: var(--gold);
+      color: var(--ink);
+      border-color: var(--gold);
+    }
+
+    .tab strong {
+      display: block;
+    }
+
+    .tab span {
+      font-size: 13px;
+    }
+
+    .gallery-copy h3 {
+      font-size: 30px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .gallery-copy p {
+      color: rgba(255, 255, 255, .74);
+    }
+
+    .planning {
+      background: linear-gradient(180deg, var(--paper), #e6eee9);
+    }
+
+    .planning-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .calculator,
+    .compare-panel {
+      padding: 22px;
+    }
+
+    .calculator h3,
+    .compare-panel h3,
+    .contact-panel h3 {
+      font-size: 26px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .calc-result {
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: var(--radius);
+      background: var(--teal);
+      color: var(--white);
+    }
+
+    .calc-result span {
+      color: rgba(255, 255, 255, .74);
+      font-size: 13px;
+    }
+
+    .calc-result strong {
+      display: block;
+      font-size: 46px;
+      line-height: 1;
+      margin-top: 7px;
+    }
+
+    .compare-list {
+      display: grid;
+      gap: 10px;
+      min-height: 100px;
+    }
+
+    .compare-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--white);
+      padding: 12px;
+    }
+
+    .compare-item strong {
+      display: block;
+      font-size: 17px;
+    }
+
+    .compare-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .amenities {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .amenity {
+      min-height: 170px;
+      display: grid;
+      align-content: space-between;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      padding: 20px;
+    }
+
+    .amenity .num {
+      color: var(--clay);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .amenity h3 {
+      font-size: 21px;
+      line-height: 1.2;
+    }
+
+    .amenity p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact {
+      background:
+        linear-gradient(90deg, rgba(246, 240, 231, .96), rgba(246, 240, 231, .82)),
+        url("assets/aura-courtyard.png") center / cover no-repeat;
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .contact-copy {
+      display: grid;
+      align-content: center;
+      gap: 18px;
+      padding-right: 24px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .contact-list strong {
+      color: var(--ink);
+    }
+
+    .contact-panel {
+      padding: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-grid .wide {
+      grid-column: 1 / -1;
+    }
+
+    .form-note,
+    .status-note {
+      min-height: 22px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .status-note.success {
+      color: #1c6c4e;
+      font-weight: 800;
+    }
+
+    .status-note.error {
+      color: #a54432;
+      font-weight: 800;
+    }
+
+    .footer {
+      padding: 32px 0;
+      background: #101815;
+      color: rgba(255, 255, 255, .76);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer a {
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      place-items: center;
+      padding: 18px;
+      background: rgba(10, 18, 16, .72);
+      backdrop-filter: blur(10px);
+    }
+
+    .modal.active {
+      display: grid;
+    }
+
+    .modal-panel {
+      width: min(680px, 100%);
+      max-height: min(760px, calc(100svh - 36px));
+      overflow: auto;
+      padding: 24px;
+      background: var(--paper-2);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .close-btn {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .drawer {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 45;
+      display: none;
+      min-width: min(360px, calc(100vw - 36px));
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: var(--radius);
+      background: var(--ink);
+      color: var(--white);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .26);
+      padding: 14px;
+    }
+
+    .drawer.active {
+      display: grid;
+      gap: 10px;
+    }
+
+    .drawer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drawer small {
+      color: rgba(255, 255, 255, .68);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 1020px) {
+      .filters,
+      .unit-grid,
+      .amenities {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .filters .btn {
+        grid-column: 1 / -1;
+      }
+
+      .gallery,
+      .planning-grid,
+      .contact-wrap,
+      .section-head {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-copy {
+        padding-right: 0;
+      }
+    }
+
+    @media (max-width: 860px) {
+      :root {
+        --header-h: 68px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: var(--header-h);
+        display: grid;
+        align-content: start;
+        gap: 0;
+        min-height: calc(100svh - var(--header-h));
+        padding: 18px;
+        background: rgba(13, 27, 24, .96);
+        transform: translateX(100%);
+        transition: transform .22s ease;
+      }
+
+      .menu-open .nav {
+        transform: translateX(0);
+      }
+
+      .nav a {
+        min-height: 52px;
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, .1);
+        border-radius: 0;
+        font-size: 18px;
+      }
+
+      .header-actions .btn {
+        display: none;
+      }
+
+      .hero {
+        min-height: 82svh;
+        padding-bottom: 32px;
+        background-position: 57% center;
+      }
+
+      h1 {
+        font-size: 68px;
+      }
+
+      h2 {
+        font-size: 44px;
+      }
+
+      .hero-kpis {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-kpis div {
+        min-height: 66px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        width: min(100% - 28px, 1180px);
+      }
+
+      section {
+        padding: 58px 0;
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .brand small {
+        display: none;
+      }
+
+      .hero-actions,
+      .units-toolbar,
+      .footer-inner {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .hero-actions .btn,
+      .sort-row,
+      .sort-row select {
+        width: 100%;
+      }
+
+      h1 {
+        font-size: 46px;
+      }
+
+      h2 {
+        font-size: 34px;
+      }
+
+      .hero-copy {
+        font-size: 17px;
+      }
+
+      .hero-kpis strong {
+        font-size: 24px;
+      }
+
+      .calc-result strong {
+        font-size: 34px;
+      }
+
+      .filters,
+      .unit-grid,
+      .insight-band,
+      .calc-grid,
+      .amenities,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-media,
+      .gallery-media img {
+        min-height: 330px;
+      }
+
+      .unit-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-panel,
+      .calculator,
+      .compare-panel,
+      .gallery-panel {
+        padding: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">კონტენტზე გადასვლა</a>
+
+  <header class="site-header" aria-label="მთავარი ნავიგაცია">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="AURA Vake Residence">
+        <span class="brand-mark">A</span>
+        <span>AURA<small>Vake Residence</small></span>
+      </a>
+
+      <nav class="nav" id="siteNav" aria-label="საიტის სექციები">
+        <a href="#apartments">ბინები</a>
+        <a href="#experience">გარემო</a>
+        <a href="#planning">კალკულატორი</a>
+        <a href="#amenities">სერვისები</a>
+        <a href="#contact">კონტაქტი</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn primary" type="button" data-open-booking>ვიზიტის დაჯავშნა</button>
+        <button class="menu-toggle" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="მენიუს გახსნა">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-label="AURA Vake Residence">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">ვაკე, თბილისი</span>
+          <h1>AURA Vake Residence</h1>
+          <p class="hero-copy">ბუტიკური საცხოვრებელი კომპლექსი გამწვანებული ეზოთი, ენერგოეფექტური ფასადით და ბინების ციფრული შერჩევის გამოცდილებით.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#apartments">აირჩიეთ ბინა</a>
+            <button class="btn ghost" type="button" data-open-booking>დაგეგმეთ ტური</button>
+          </div>
+          <div class="hero-kpis" aria-label="კომპლექსის ძირითადი მაჩვენებლები">
+            <div><strong>38</strong><span>ხელმისაწვდომი ბინა</span></div>
+            <div><strong>2,400 მ²</strong><span>შიდა გამწვანებული ეზო</span></div>
+            <div><strong>2027 Q4</strong><span>ჩაბარების პერიოდი</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="finder" id="apartments">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">ბინების ცოცხალი კატალოგი</p>
+            <h2>ფილტრი, შედარება და დაჯავშნა ერთ სივრცეში.</h2>
+          </div>
+          <p class="lead">ქვემოთ მოცემული მონაცემები არის demo-სთვის, მაგრამ workflow რეალურად მუშაობს: ფილტრავს, იმახსოვრებს შედარებას და აგენერირებს მოთხოვნას.</p>
+        </div>
+
+        <form class="tool-panel filters" id="filters" aria-label="ბინების ფილტრი">
+          <div class="field">
+            <label for="roomFilter">ოთახები</label>
+            <select id="roomFilter">
+              <option value="all">ყველა</option>
+              <option value="2">2 ოთახი</option>
+              <option value="3">3 ოთახი</option>
+              <option value="4">4 ოთახი</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="statusFilter">სტატუსი</label>
+            <select id="statusFilter">
+              <option value="all">ყველა</option>
+              <option value="available">თავისუფალი</option>
+              <option value="limited">ბოლო შეთავაზება</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="viewFilter">ხედი</label>
+            <select id="viewFilter">
+              <option value="all">ყველა ხედი</option>
+              <option value="courtyard">ეზო</option>
+              <option value="city">ქალაქი</option>
+              <option value="park">პარკი</option>
+            </select>
+          </div>
+          <div class="field range-row">
+            <label for="budgetFilter">ბიუჯეტი</label>
+            <input id="budgetFilter" type="range" min="420000" max="1250000" step="25000" value="1250000">
+            <output id="budgetOutput" for="budgetFilter"></output>
+          </div>
+          <button class="btn green" type="reset">გასუფთავება</button>
+        </form>
+
+        <div class="units-toolbar">
+          <strong><span id="unitCount">0</span> ბინა მოიძებნა</strong>
+          <label class="sort-row" for="sortUnits">დალაგება
+            <select id="sortUnits">
+              <option value="recommended">რეკომენდებული</option>
+              <option value="priceAsc">ფასი ზრდადობით</option>
+              <option value="areaDesc">ფართი კლებადობით</option>
+              <option value="floorDesc">სართული კლებადობით</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="unit-grid" id="unitGrid" aria-live="polite"></div>
+        <div class="empty" id="emptyState">ამ კომბინაციით ბინა ვერ მოიძებნა. შეცვალეთ ფილტრები ან დაგვიტოვეთ მოთხოვნა.</div>
+
+        <div class="insight-band" aria-label="კომერციული უპირატესობები">
+          <div><b>18 წმ</b><span>საშუალო დრო ბინის შერჩევამდე ფილტრიდან დაჯავშნამდე.</span></div>
+          <div><b>3 ნაბიჯი</b><span>კატალოგი, შედარება, ვიზიტი. ზედმეტი გვერდების გარეშე.</span></div>
+          <div><b>CRM-backed</b><span>ფორმები იგზავნება API-ში, მოთხოვნები ინახება ბაზაში და ჩანს გაყიდვების პანელში.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">სივრცის გამოცდილება</p>
+            <h2>არქიტექტურა, ლობი და ეზო ერთიან ვიზუალურ ხაზში.</h2>
+          </div>
+          <p class="lead">საიტი იყენებს საკუთარ ლოკალურ bitmap assets-ს, ამიტომ preview მუშაობს ინტერნეტის გარეშეც.</p>
+        </div>
+
+        <div class="gallery">
+          <div class="gallery-media">
+            <img id="galleryImage" src="assets/aura-facade.png" alt="AURA Residence-ის ფასადის ვიზუალი">
+          </div>
+          <div class="gallery-panel">
+            <div class="tabs" role="tablist" aria-label="გალერეა">
+              <button class="tab active" type="button" role="tab" aria-selected="true" data-gallery="facade">
+                <strong>ფასადი</strong><span>ენერგოეფექტური გარსი</span>
+              </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-gallery="lobby">
+                <strong>ლობი</strong><span>კონსიერჟი და lounge</span>
+              </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-gallery="courtyard">
+                <strong>ეზო</strong><span>მწვანე ბირთვი</span>
+              </button>
+            </div>
+            <div class="gallery-copy">
+              <h3 id="galleryTitle">ფასადი ბუნებრივი ტონებით</h3>
+              <p id="galleryText">მშვიდი მასალები, ღრმა აივნები და ფართო მინის ფრონტი ქმნის საცხოვრებელს, რომელიც premium-ს ზედმეტი ხმაურის გარეშე ამბობს.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="planning" id="planning">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">შესყიდვის დაგეგმვა</p>
+            <h2>განვადების კალკულატორი და შედარების პანელი.</h2>
+          </div>
+          <p class="lead">მომხმარებელი ცდის ფასს, ხედავს თვიურ სავარაუდო გადასახადს და ინახავს საინტერესო ბინებს გვერდიდან გაუსვლელად.</p>
+        </div>
+
+        <div class="planning-grid">
+          <div class="calculator">
+            <h3>კალკულატორი</h3>
+            <div class="calc-grid">
+              <div class="field">
+                <label for="calcPrice">ბინის ფასი</label>
+                <input id="calcPrice" type="number" min="100000" step="1000" value="650000">
+              </div>
+              <div class="field">
+                <label for="calcDown">პირველი შენატანი</label>
+                <input id="calcDown" type="number" min="0" step="1000" value="130000">
+              </div>
+              <div class="field">
+                <label for="calcTerm">ვადა, წელი</label>
+                <input id="calcTerm" type="number" min="1" max="25" step="1" value="12">
+              </div>
+              <div class="field">
+                <label for="calcRate">წლიური %, demo</label>
+                <input id="calcRate" type="number" min="1" max="30" step=".1" value="9.8">
+              </div>
+            </div>
+            <div class="calc-result" aria-live="polite">
+              <span>სავარაუდო თვიური გადასახადი</span>
+              <strong id="monthlyPayment">0 ₾</strong>
+            </div>
+            <p class="form-note">კალკულაცია საინფორმაციოა და არ წარმოადგენს საბანკო შეთავაზებას.</p>
+          </div>
+
+          <div class="compare-panel">
+            <div class="drawer-row">
+              <h3>შედარება</h3>
+              <button class="btn tiny light" type="button" id="clearCompare">გასუფთავება</button>
+            </div>
+            <div class="compare-list" id="compareList" aria-live="polite"></div>
+            <p class="form-note">შედარება ინახება ბრაუზერში, ამიტომ გვერდის ხელახლა გახსნის შემდეგაც დაგხვდებათ.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="amenities">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">სერვისები</p>
+            <h2>ის დეტალები, რაც premium პროექტს რეალურ პროდუქტად აქცევს.</h2>
+          </div>
+          <p class="lead">სექციები გამიზნულია გაყიდვების გუნდზე: მოკლე, სკანირებადი და შეძენამდე საჭირო კითხვებზე ორიენტირებული.</p>
+        </div>
+
+        <div class="amenities">
+          <article class="amenity">
+            <span class="num">01</span>
+            <h3>კონსიერჟი 24/7</h3>
+            <p>სტუმრების მიღება, ამანათები და ყოველდღიური დახმარება ერთ სივრცეში.</p>
+          </article>
+          <article class="amenity">
+            <span class="num">02</span>
+            <h3>EV პარკინგი</h3>
+            <p>ელექტრომობილების დამტენები, დაცული ზონა და სტუმრის ადგილები.</p>
+          </article>
+          <article class="amenity">
+            <span class="num">03</span>
+            <h3>საკურორტო ეზო</h3>
+            <p>წყლის ელემენტი, shade zones და საბავშვო სივრცე მშვიდი დღის რეჟიმისთვის.</p>
+          </article>
+          <article class="amenity">
+            <span class="num">04</span>
+            <h3>ციფრული კაბინეტი</h3>
+            <p>დოკუმენტები, გრაფიკი და გადახდების სტატუსი მარტივად დასაკავშირებელია.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-wrap">
+        <div class="contact-copy">
+          <p class="section-kicker">გაყიდვების ოფისი</p>
+          <h2>დაგეგმეთ ვიზიტი ან დატოვეთ მოთხოვნა.</h2>
+          <p class="lead">ფორმა ქმნის უნიკალურ მოთხოვნის ნომერს და ინახავს მონაცემს ლოკალურად. რეალურ პროექტში აქ მარტივად ემატება CRM, email ან WhatsApp ინტეგრაცია.</p>
+          <div class="contact-list">
+            <p><strong>მისამართი:</strong> ი. ჭავჭავაძის გამზირი, ვაკე</p>
+            <p><strong>ტელეფონი:</strong> +995 555 12 34 56</p>
+            <p><strong>სამუშაო დრო:</strong> ორშაბათი-შაბათი, 10:00-19:00</p>
+          </div>
+        </div>
+
+        <form class="contact-panel" id="leadForm">
+          <h3>მოთხოვნის გაგზავნა</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="leadName">სახელი</label>
+              <input id="leadName" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="leadPhone">ტელეფონი</label>
+              <input id="leadPhone" name="phone" autocomplete="tel" required>
+            </div>
+            <div class="field">
+              <label for="leadTopic">ინტერესი</label>
+              <select id="leadTopic" name="topic">
+                <option>ბინის შერჩევა</option>
+                <option>განვადება</option>
+                <option>ინვესტიცია</option>
+                <option>პარტნიორობა</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="leadTime">სასურველი დრო</label>
+              <input id="leadTime" name="time" type="datetime-local">
+            </div>
+            <div class="field wide">
+              <label for="leadMessage">შეტყობინება</label>
+              <textarea id="leadMessage" name="message" placeholder="მაგალითად: მაინტერესებს 3-ოთახიანი ბინა პარკის ხედით."></textarea>
+            </div>
+          </div>
+          <button class="btn green" type="submit">მოთხოვნის გაგზავნა</button>
+          <p class="status-note" id="leadStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="drawer" id="compareDrawer" role="status" aria-live="polite">
+    <div class="drawer-row">
+      <strong><span id="drawerCount">0</span> ბინა შედარებაში</strong>
+      <a class="btn tiny primary" href="#planning">ნახვა</a>
+    </div>
+    <small>შედარება ავტომატურად ინახება ამ ბრაუზერში.</small>
+  </div>
+
+  <div class="modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <p class="section-kicker">ვიზიტის დაჯავშნა</p>
+          <h2 id="bookingTitle">გაყიდვების ოფისში შეხვედრა</h2>
+        </div>
+        <button class="close-btn" type="button" data-close-modal aria-label="დახურვა">×</button>
+      </div>
+      <form id="bookingForm">
+        <input type="hidden" id="bookingUnit" name="unit">
+        <div class="form-grid">
+          <div class="field">
+            <label for="bookName">სახელი</label>
+            <input id="bookName" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="bookPhone">ტელეფონი</label>
+            <input id="bookPhone" name="phone" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label for="bookDate">თარიღი</label>
+            <input id="bookDate" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="bookSlot">დრო</label>
+            <select id="bookSlot" name="slot" required>
+              <option value="">აირჩიეთ</option>
+              <option>10:30</option>
+              <option>12:00</option>
+              <option>14:30</option>
+              <option>17:00</option>
+            </select>
+          </div>
+          <div class="field wide">
+            <label for="bookComment">კომენტარი</label>
+            <textarea id="bookComment" name="comment"></textarea>
+          </div>
+        </div>
+        <button class="btn green" type="submit">დაჯავშნა</button>
+        <p class="status-note" id="bookingStatus" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 AURA Vake Residence. Demo premium website.</p>
+      <a href="#top">ზემოთ დაბრუნება</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "aura-vake-residence",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Georgian real estate portfolio demo with apartment search, lead capture, visit bookings, and a sales dashboard.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node --check server.js && node --check app.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
